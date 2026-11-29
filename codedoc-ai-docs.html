@@ -168,7 +168,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="site.css?v=104a24422a6c">
+  <link rel="stylesheet" href="site.css?v=9392bff4f7f8">
   <link rel="stylesheet" href="redesign.css">
   <link rel="stylesheet" href="docs.css">
   <link rel="alternate" hreflang="en" href="https://janekbehrens.de/codedoc-ai-docs.html">
@@ -682,6 +682,7 @@
         <details class="more">
           <summary>Adding and removing connections</summary>
           <p><strong>Add connection</strong> opens the same form as the setup. <strong>Remove</strong> deletes the stored token (or the GitHub App's key) and the repositories of that connection; the last connection cannot be removed. Removing the last connection to an own server also withdraws its approval (Atlassian asks a site admin to confirm).</p>
+          <p>A Bitbucket connection that still uses a personal token also shows <strong>Replace token</strong>: it swaps the token for an access token and keeps the connection with its repositories (<a href="#providers-bitbucket-replace">details</a>).</p>
         </details>
 
         <h3 id="settings-ai">AI for AI pages</h3>
@@ -849,10 +850,20 @@
         </details>
 
         <h3 id="providers-bitbucket">Bitbucket tokens</h3>
-        <p>CodeDoc reads Bitbucket Cloud with an <strong>access token</strong>: a <strong>repository access token</strong> (Repository settings → Access tokens, "Repositories: Read", all plans) or, with Bitbucket Premium, a <strong>project</strong> or <strong>workspace access token</strong> for several repositories. With a repository access token, add one connection per repository.</p>
+        <p>CodeDoc reads Bitbucket Cloud with an <strong>access token</strong>: a <strong>repository access token</strong> (Repository settings → Security → Access tokens, "Repositories: Read", all plans) or, with Bitbucket Premium, a <strong>project</strong> or <strong>workspace access token</strong> for several repositories. With a repository access token, add one connection per repository.</p>
         <details class="more">
           <summary>Why personal API tokens and app passwords are not accepted</summary>
-          <p>Atlassian's security requirements for Marketplace apps do not allow apps to collect or store the credentials of Atlassian accounts, and Bitbucket API tokens belong to an Atlassian account. Access tokens belong to a repository, project or workspace instead. A connection made with a personal token before CodeDoc 8 keeps working for now and is marked for replacement: add a connection with an access token, then remove the old one.</p>
+          <p>Atlassian's security requirements for Marketplace apps do not allow apps to collect or store the credentials of Atlassian accounts, and Bitbucket API tokens belong to an Atlassian account. Access tokens belong to a repository, project or workspace instead. CodeDoc refuses a personal token in both forms: with the e-mail address in front (<code>email:token</code>) and on its own (an API token starts with <code>ATATT</code>, an app password with <code>ATBB</code>; Bitbucket accepts an API token without the e-mail address too).</p>
+        </details>
+        <details class="more" id="providers-bitbucket-replace">
+          <summary>Replace a personal token: Replace token</summary>
+          <p>A connection made earlier with a personal token keeps working for now. Settings → Connections and the Overview mark it, and CodeDoc admins see <strong>Replace token</strong> next to it:</p>
+          <ol>
+            <li>In Bitbucket, create a repository access token with <strong>Repositories: Read</strong> (or, with Bitbucket Premium, a project or workspace access token that covers every repository of the connection).</li>
+            <li>In CodeDoc → Settings → Connections, click <strong>Replace token</strong> at the marked connection, paste the access token and click <strong>Replace token</strong>.</li>
+          </ol>
+          <p>CodeDoc reads each repository of the connection once with the new token and saves it only when every read works; otherwise the current token stays and the message names the repositories it cannot read. The connection keeps its repositories, sync blocks and AI pages, and the personal token is deleted from CodeDoc. Then revoke the personal token in your Atlassian account settings if nothing else uses it.</p>
+          <p>A repository access token reads only its own repository. A connection with several repositories needs a project or workspace access token (Bitbucket Premium); without Premium, add a connection with its own repository access token for each repository, then remove the old one and add its repositories again.</p>
         </details>
       </section>
 
@@ -965,6 +976,7 @@
         <details class="more">
           <summary>"the Git provider rejected the access token (HTTP 401)"</summary>
           <p>The token stored in CodeDoc is invalid or expired. A token cannot be swapped in place: an administrator adds a connection with a fresh token under <strong>Settings → Connections</strong>, removes the old one and adds its repositories again from the new connection (removing a connection also removes its repositories; sync blocks find theirs again by name, AI pages need it chosen again). On github.com, <strong>Sign in with GitHub</strong> needs no token at all. The block keeps its last good content until the next successful update.</p>
+          <p>When the message adds that the Bitbucket connection uses a personal token of an Atlassian account, a new personal token cannot be added. Use <strong>Replace token</strong> in Settings → Connections with a repository access token instead: the connection keeps its repositories, sync blocks and AI pages (<a href="#providers-bitbucket-replace">details</a>).</p>
         </details>
         <details class="more" id="ip-allow-list">
           <summary>"the GitHub organization accepts requests only from addresses on its IP allow list (HTTP 403)"</summary>
@@ -1054,6 +1066,14 @@
           <p>CodeDoc accepts only Bitbucket <strong>access tokens</strong> (<a href="#providers-bitbucket">Bitbucket tokens</a>). Create a repository access token with "Repositories: Read" and paste only the token value.</p>
         </details>
         <details class="more">
+          <summary>Bitbucket: "this token belongs to a person's Atlassian account"</summary>
+          <p>The pasted token is a personal Atlassian API token (it starts with <code>ATATT</code>) or a Bitbucket app password (<code>ATBB</code>), without the e-mail address or user name in front. CodeDoc does not send it anywhere and does not save it. Create a repository access token with "Repositories: Read" instead (<a href="#providers-bitbucket">Bitbucket tokens</a>).</p>
+        </details>
+        <details class="more">
+          <summary>Bitbucket: Replace token says "CodeDoc kept the current token"</summary>
+          <p>The new token cannot read every repository of the connection, or Bitbucket did not answer in time; nothing was changed. A repository access token reads only its own repository: use a project or workspace access token that covers all of them, or see <a href="#providers-bitbucket-replace">Replace a personal token</a> for a connection with several repositories without Bitbucket Premium. If Bitbucket did not answer, try again in a few minutes.</p>
+        </details>
+        <details class="more">
           <summary>Bitbucket: "Add repositories" shows no list</summary>
           <p>Bitbucket does not let access tokens list repositories (its account-wide repository list was removed in 2026). In Repositories → <strong>Add repositories</strong>, the dialog therefore asks for the address of each repository; CodeDoc checks there that the token can read it. With Bitbucket Premium, one project or workspace access token covers several repositories.</p>
         </details>
@@ -1101,7 +1121,7 @@
     </main>
   </div>
 
-  <script src="components.js?v=104a24422a6c"></script>
-  <script src="docs.js?v=104a24422a6c"></script>
+  <script src="components.js?v=9392bff4f7f8"></script>
+  <script src="docs.js?v=9392bff4f7f8"></script>
 </body>
 </html>

@@ -170,13 +170,13 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="/site.css?v=104a24422a6c">
+  <link rel="stylesheet" href="/site.css?v=9392bff4f7f8">
   <link rel="stylesheet" href="/redesign.css">
   <link rel="stylesheet" href="/docs.css">
   <link rel="alternate" hreflang="en" href="https://janekbehrens.de/codedoc-ai-docs.html">
   <link rel="alternate" hreflang="de" href="https://janekbehrens.de/de/codedoc-ai-docs.html">
   <link rel="alternate" hreflang="x-default" href="https://janekbehrens.de/codedoc-ai-docs.html">
-  <script src="/de/ui.js?v=104a24422a6c"></script>
+  <script src="/de/ui.js?v=9392bff4f7f8"></script>
 </head>
 <body class="rd docs" data-app="cd">
   <div class="docs-layout">
@@ -685,6 +685,7 @@
         <details class="more">
           <summary>Verbindungen hinzufügen und entfernen</summary>
           <p><strong>Add connection (Verbindung hinzufügen)</strong> öffnet dasselbe Formular wie bei der Einrichtung. <strong>Remove (Entfernen)</strong> löscht den gespeicherten Token (bzw. den Schlüssel der GitHub App) und die Repositories dieser Verbindung; die letzte Verbindung lässt sich nicht entfernen. Wird die letzte Verbindung zu einem eigenen Server entfernt, wird auch seine Freigabe zurückgenommen (Atlassian bittet einen Site-Admin um Bestätigung).</p>
+          <p>Eine Bitbucket-Verbindung, die noch einen persönlichen Token nutzt, zeigt zusätzlich <strong>Replace token (Token ersetzen)</strong>: Damit tauschst du den Token gegen einen Zugriffstoken, und die Verbindung behält ihre Repositories (<a href="#providers-bitbucket-replace">Details</a>).</p>
         </details>
 
         <h3 id="settings-ai">KI für KI-Seiten</h3>
@@ -856,10 +857,20 @@
         </details>
 
         <h3 id="providers-bitbucket">Bitbucket-Tokens</h3>
-        <p>CodeDoc liest Bitbucket Cloud mit einem <strong>Zugriffstoken</strong>: Ein <strong>Repository-Zugriffstoken</strong> (Repository settings → Access tokens, „Repositories: Read“, alle Tarife) oder mit Bitbucket Premium einem <strong>Projekt-</strong> oder <strong>Workspace-Zugriffstoken</strong> für mehrere Repositories. Bei Repository-Tokens füge je Repository eine Verbindung hinzu.</p>
+        <p>CodeDoc liest Bitbucket Cloud mit einem <strong>Zugriffstoken</strong>: Ein <strong>Repository-Zugriffstoken</strong> (Repository settings → Security → Access tokens, „Repositories: Read“, alle Tarife) oder mit Bitbucket Premium einem <strong>Projekt-</strong> oder <strong>Workspace-Zugriffstoken</strong> für mehrere Repositories. Bei Repository-Tokens füge je Repository eine Verbindung hinzu.</p>
         <details class="more">
           <summary>Warum persönliche API-Tokens und App-Passwörter nicht akzeptiert werden</summary>
-          <p>Atlassians Sicherheitsanforderungen für Marketplace-Apps verbieten das Sammeln und Speichern von Atlassian-Kontozugangsdaten; Bitbucket-API-Tokens gehören einem Atlassian-Konto. Zugriffstokens gehören dagegen Repository, Projekt oder Workspace. Vor CodeDoc 8 mit persönlichem Token erstellte Verbindungen laufen zunächst weiter und sind zum Ersatz markiert. Ergänze eine Zugriffstoken-Verbindung und entferne die alte.</p>
+          <p>Atlassians Sicherheitsanforderungen für Marketplace-Apps verbieten das Sammeln und Speichern von Atlassian-Kontozugangsdaten; Bitbucket-API-Tokens gehören einem Atlassian-Konto. Zugriffstokens gehören dagegen Repository, Projekt oder Workspace. CodeDoc lehnt persönliche Tokens in beiden Formen ab: mit vorangestellter E-Mail-Adresse (<code>email:token</code>) und allein (ein API-Token beginnt mit <code>ATATT</code>, ein App-Passwort mit <code>ATBB</code>; Bitbucket akzeptiert einen API-Token auch ohne E-Mail-Adresse).</p>
+        </details>
+        <details class="more" id="providers-bitbucket-replace">
+          <summary>Persönlichen Token ersetzen: Replace token</summary>
+          <p>Eine früher mit persönlichem Token erstellte Verbindung läuft zunächst weiter. Settings → Connections und die Übersicht markieren sie, und CodeDoc-Admins finden <strong>Replace token (Token ersetzen)</strong> direkt daneben:</p>
+          <ol>
+            <li>Erstelle in Bitbucket einen Repository-Zugriffstoken mit <strong>Repositories: Read</strong> (oder mit Bitbucket Premium einen Projekt- oder Workspace-Zugriffstoken, der alle Repositories der Verbindung abdeckt).</li>
+            <li>Klicke in CodeDoc unter Settings → Connections bei der markierten Verbindung auf <strong>Replace token (Token ersetzen)</strong> und füge den Zugriffstoken ein. Klicke dann auf <strong>Replace token (Token ersetzen)</strong>.</li>
+          </ol>
+          <p>CodeDoc liest jedes Repository der Verbindung einmal mit dem neuen Token und speichert ihn nur, wenn jeder Lesezugriff klappt; sonst bleibt der bisherige Token, und die Meldung nennt die Repositories, die der neue Token nicht lesen kann. Die Verbindung behält ihre Repositories, Synchronisierungsblöcke und KI-Seiten, und der persönliche Token wird aus CodeDoc gelöscht. Widerrufe den persönlichen Token danach in deinen Atlassian-Kontoeinstellungen, wenn ihn sonst nichts nutzt.</p>
+          <p>Ein Repository-Zugriffstoken liest nur sein eigenes Repository. Eine Verbindung mit mehreren Repositories braucht einen Projekt- oder Workspace-Zugriffstoken (Bitbucket Premium); ohne Premium legst du für jedes Repository eine Verbindung mit eigenem Repository-Zugriffstoken an, entfernst dann die alte und fügst ihre Repositories erneut hinzu.</p>
         </details>
       </section>
 
@@ -972,6 +983,7 @@
         <details class="more">
           <summary>„the Git provider rejected the access token (HTTP 401)“ (Git-Anbieter lehnt Zugriffstoken ab)</summary>
           <p>Der gespeicherte Token ist ungültig oder abgelaufen. Austauschen lässt er sich nicht direkt: Ein Administrator legt unter <strong>Settings → Connections (Einstellungen → Verbindungen)</strong> eine Verbindung mit einem neuen Token an, entfernt die alte und fügt ihre Repositories über die neue wieder hinzu (das Entfernen einer Verbindung entfernt auch ihre Repositories; Sync-Blöcke finden ihres am Namen wieder, KI-Seiten brauchen es neu ausgewählt). Auf github.com braucht <strong>Sign in with GitHub</strong> gar keinen Token. Bis zur nächsten erfolgreichen Aktualisierung bleibt der letzte gültige Blockinhalt erhalten.</p>
+          <p>Wenn die Meldung zusätzlich nennt, dass die Bitbucket-Verbindung einen persönlichen Token eines Atlassian-Kontos nutzt, lässt sich kein neuer persönlicher Token hinzufügen. Nutze stattdessen <strong>Replace token (Token ersetzen)</strong> unter Settings → Connections mit einem Repository-Zugriffstoken: Die Verbindung behält ihre Repositories, Synchronisierungsblöcke und KI-Seiten (<a href="#providers-bitbucket-replace">Details</a>).</p>
         </details>
         <details class="more" id="ip-allow-list">
           <summary>„the GitHub organization accepts requests only from addresses on its IP allow list (HTTP 403)“ (GitHub-Organisation akzeptiert nur Adressen ihrer IP-Allowlist)</summary>
@@ -1061,6 +1073,14 @@
           <p>CodeDoc akzeptiert nur <strong>Bitbucket-Zugriffstokens</strong>  (<a href="#providers-bitbucket">Bitbucket-Tokens</a>). Erstelle einen Repository-Zugriffstoken mit „Repositories: Read“ und füge nur den Tokenwert ein.</p>
         </details>
         <details class="more">
+          <summary>Bitbucket: „this token belongs to a person's Atlassian account“ (Token gehört zum Atlassian-Konto einer Person)</summary>
+          <p>Der eingefügte Token ist ein persönlicher Atlassian-API-Token (er beginnt mit <code>ATATT</code>) oder ein Bitbucket-App-Passwort (<code>ATBB</code>), ohne vorangestellte E-Mail-Adresse oder vorangestellten Benutzernamen. CodeDoc sendet ihn nirgendwohin und speichert ihn nicht. Erstelle stattdessen einen Repository-Zugriffstoken mit „Repositories: Read“ (<a href="#providers-bitbucket">Bitbucket-Tokens</a>).</p>
+        </details>
+        <details class="more">
+          <summary>Bitbucket: Replace token meldet „CodeDoc kept the current token“ (bisheriger Token bleibt)</summary>
+          <p>Der neue Token kann nicht jedes Repository der Verbindung lesen, oder Bitbucket hat nicht rechtzeitig geantwortet; nichts wurde geändert. Ein Repository-Zugriffstoken liest nur sein eigenes Repository: Nutze einen Projekt- oder Workspace-Zugriffstoken, der alle abdeckt, oder lies bei einer Verbindung mit mehreren Repositories ohne Bitbucket Premium unter <a href="#providers-bitbucket-replace">Persönlichen Token ersetzen</a> nach. Hat Bitbucket nicht geantwortet, versuche es in ein paar Minuten erneut.</p>
+        </details>
+        <details class="more">
           <summary>Bitbucket: „Add repositories“ zeigt keine Liste</summary>
           <p>Bitbucket erlaubt Zugriffstokens keine Repositoryauflistung (die kontoweite Liste wurde 2026 entfernt). Unter Repositories → <strong>Add repositories</strong> fragt der Dialog deshalb nach der Adresse jedes Repositorys; dort prüft CodeDoc den Lesezugriff. Mit Bitbucket Premium deckt ein Projekt- oder Workspace-Token mehrere Repositories ab.</p>
         </details>
@@ -1108,7 +1128,7 @@
     </main>
   </div>
 
-  <script src="/components.js?v=104a24422a6c"></script>
-  <script src="/docs.js?v=104a24422a6c"></script>
+  <script src="/components.js?v=9392bff4f7f8"></script>
+  <script src="/docs.js?v=9392bff4f7f8"></script>
 </body>
 </html>

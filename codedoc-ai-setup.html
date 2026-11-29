@@ -7,7 +7,7 @@
   <title>Quick Start: CodeDoc for Confluence</title>
   <meta name="description" content="Set up CodeDoc in about 5 minutes: connect your Git provider with a read-only token, add a first sync block and, if you like, AI pages.">
   <link rel="canonical" href="https://janekbehrens.de/codedoc-ai-setup.html">
-  <link rel="stylesheet" href="site.css?v=104a24422a6c">
+  <link rel="stylesheet" href="site.css?v=9392bff4f7f8">
   <link rel="stylesheet" href="redesign.css">
   <link rel="stylesheet" href="docs.css">
   <style>
@@ -79,13 +79,13 @@
           <summary>Bitbucket Cloud: access token</summary>
           <p><strong>Repository access token</strong> (one repository, all plans):</p>
           <ol>
-            <li>Open the repository in Bitbucket → <strong>Repository settings → Access tokens</strong>.</li>
+            <li>Open the repository in Bitbucket → <strong>Repository settings → Security → Access tokens</strong> → <strong>Create access token</strong>.</li>
             <li>Create a token with the permission <strong>Repositories: Read</strong> and copy it.</li>
             <li>In CodeDoc, choose <strong>Bitbucket Cloud</strong>, paste the token and click <strong>Connect and continue</strong>.</li>
             <li>Add the repository in <strong>Repositories → Add repositories</strong>: the dialog asks for its address.</li>
           </ol>
           <p><strong>Project or workspace access token</strong> (several repositories, Bitbucket Premium): create it in the project or workspace settings → <strong>Access tokens</strong> with <strong>Repositories: Read</strong>, paste it the same way and add each repository by its address in <strong>Repositories → Add repositories</strong>. Bitbucket does not let access tokens list repositories, so the dialog shows no list for Bitbucket; CodeDoc checks the token when you add a repository.</p>
-          <div class="warning"><strong>No personal API tokens:</strong> Atlassian's security requirements do not allow Marketplace apps to collect or store the credentials of Atlassian accounts, so CodeDoc does not accept personal Bitbucket API tokens or app passwords. A repository access token reads only its own repository: add one connection per repository, or use a project or workspace token.</div>
+          <div class="warning"><strong>No personal API tokens:</strong> Atlassian's security requirements do not allow Marketplace apps to collect or store the credentials of Atlassian accounts, so CodeDoc does not accept personal Bitbucket API tokens or app passwords, also not a token that starts with <code>ATATT</code> or <code>ATBB</code> (a personal API token or app password on its own). A repository access token reads only its own repository: add one connection per repository, or use a project or workspace token.</div>
         </details>
 
         <details class="more" id="git-azure">
@@ -180,7 +180,7 @@
     </main>
   </div>
 
-  <script src="components.js?v=104a24422a6c"></script>
-  <script src="docs.js?v=104a24422a6c"></script>
+  <script src="components.js?v=9392bff4f7f8"></script>
+  <script src="docs.js?v=9392bff4f7f8"></script>
 </body>
 </html>

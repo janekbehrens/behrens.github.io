@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="img/companyLogo_transparent.png">
-  <link rel="stylesheet" href="/site.css?v=104a24422a6c">
+  <link rel="stylesheet" href="/site.css?v=9392bff4f7f8">
   <title>Security Statement: CodeDoc for Confluence</title>
   <meta name="description" content="Security of CodeDoc for Confluence: hosting on Atlassian Forge, permissions, data storage and how to report a vulnerability.">
   <link rel="canonical" href="https://janekbehrens.de/codedoc-ai-security.html">
@@ -18,7 +18,7 @@
     </div>
 
     <h1>Security Statement</h1>
-    <p class="updated">CodeDoc for Confluence · Last updated: November 12, 2026</p>
+    <p class="updated">CodeDoc for Confluence · Last updated: November 29, 2026</p>
 
     <h2>1. Overview</h2>
     <p>
@@ -73,7 +73,7 @@
         </tr>
         <tr>
           <td>Bitbucket</td>
-          <td>Since version 8, only repository, project and workspace access tokens are accepted; personal API tokens and app passwords (entered as <em>email:token</em> or <em>username:password</em>) are refused. Connections made earlier with a personal token keep working and are marked in CodeDoc until an admin replaces them.</td>
+          <td>Since version 8, only repository, project and workspace access tokens are accepted; personal API tokens and app passwords (entered as <em>email:token</em> or <em>username:password</em>) are refused. Since version 9.8 also when entered on their own (an API token starting with <em>ATATT</em>, an app password starting with <em>ATBB</em>). Connections made earlier with a personal token keep working and are marked in CodeDoc until an admin replaces the token with an access token (Settings → Connections → Replace token).</td>
         </tr>
         <tr>
           <td>Connect with GitHub</td>
@@ -253,6 +253,6 @@
       </p>
     </div>
   </main>
-  <script src="/components.js?v=104a24422a6c"></script>
+  <script src="/components.js?v=9392bff4f7f8"></script>
 </body>
 </html>

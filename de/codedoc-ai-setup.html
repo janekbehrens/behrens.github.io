@@ -7,7 +7,7 @@
   <title>Schnellstart: CodeDoc for Confluence</title>
   <meta name="description" content="Richte CodeDoc in etwa 5 Minuten ein: Verbinde deinen Git-Anbieter mit einem Token nur für Lesezugriff, ergänze den ersten Synchronisierungsblock und optional KI-Seiten.">
   <link rel="canonical" href="https://janekbehrens.de/de/codedoc-ai-setup.html">
-  <link rel="stylesheet" href="/site.css?v=104a24422a6c">
+  <link rel="stylesheet" href="/site.css?v=9392bff4f7f8">
   <link rel="stylesheet" href="/redesign.css">
   <link rel="stylesheet" href="/docs.css">
   <style>
@@ -17,7 +17,7 @@
   <link rel="alternate" hreflang="en" href="https://janekbehrens.de/codedoc-ai-setup.html">
   <link rel="alternate" hreflang="de" href="https://janekbehrens.de/de/codedoc-ai-setup.html">
   <link rel="alternate" hreflang="x-default" href="https://janekbehrens.de/codedoc-ai-setup.html">
-  <script src="/de/ui.js?v=104a24422a6c"></script>
+  <script src="/de/ui.js?v=9392bff4f7f8"></script>
 </head>
 <body class="rd docs" data-app="cd">
   <div class="docs-layout">
@@ -80,13 +80,13 @@
           <summary>Bitbucket Cloud: Zugriffstoken</summary>
           <p><strong>Repository-Zugriffstoken</strong> (ein Repository, alle Tarife):</p>
           <ol>
-            <li>Öffne das Repository in Bitbucket → <strong>Repository settings → Access tokens</strong>.</li>
+            <li>Öffne das Repository in Bitbucket → <strong>Repository settings → Security → Access tokens</strong>  →  <strong>Create access token (Zugriffstoken erstellen)</strong>.</li>
             <li>Erstelle einen Token mit der Berechtigung <strong>Repositories: Read</strong> und kopiere ihn.</li>
             <li>Wähle in CodeDoc <strong>Bitbucket Cloud</strong>, füge den Token ein und klicke auf <strong>Connect and continue (Verbinden und fortfahren)</strong>.</li>
             <li>Füge das Repository hinzu unter <strong>Repositories → Add repositories (Repositories hinzufügen)</strong>: Der Dialog fragt nach seiner Adresse.</li>
           </ol>
           <p><strong>Projekt- oder Workspace-Zugriffstoken</strong> (mehrere Repositories, Bitbucket Premium): Erstelle ihn in den Projekt- oder Workspace-Einstellungen → <strong>Access tokens (Zugriffstokens)</strong> mit <strong>Repositories: Read</strong>, füge ihn ebenso ein und ergänze jedes Repository mit seiner Adresse unter <strong>Repositories → Add repositories (Repositories hinzufügen)</strong>. Bitbucket erlaubt Zugriffstokens keine Repositoryauflistung, deshalb zeigt der Dialog für Bitbucket keine Liste. CodeDoc prüft den Token beim Hinzufügen eines Repositories.</p>
-          <div class="warning"><strong>Keine persönlichen API-Tokens:</strong> Atlassians Sicherheitsanforderungen verbieten Marketplace-Apps das Sammeln oder Speichern von Atlassian-Kontozugangsdaten. CodeDoc akzeptiert deshalb keine persönlichen Bitbucket-API-Tokens oder App-Passwörter. Ein Repository-Token liest nur sein Repository; ergänze je Repository eine Verbindung oder nutze einen Projekt- beziehungsweise Workspace-Token.</div>
+          <div class="warning"><strong>Keine persönlichen API-Tokens:</strong> Atlassians Sicherheitsanforderungen verbieten Marketplace-Apps das Sammeln oder Speichern von Atlassian-Kontozugangsdaten. CodeDoc akzeptiert deshalb keine persönlichen Bitbucket-API-Tokens oder App-Passwörter, auch keinen Token, der mit <code>ATATT</code> oder <code>ATBB</code> beginnt (ein persönlicher API-Token oder ein App-Passwort für sich allein). Ein Repository-Token liest nur sein Repository; ergänze je Repository eine Verbindung oder nutze einen Projekt- beziehungsweise Workspace-Token.</div>
         </details>
 
         <details class="more" id="git-azure">
@@ -181,7 +181,7 @@
     </main>
   </div>
 
-  <script src="/components.js?v=104a24422a6c"></script>
-  <script src="/docs.js?v=104a24422a6c"></script>
+  <script src="/components.js?v=9392bff4f7f8"></script>
+  <script src="/docs.js?v=9392bff4f7f8"></script>
 </body>
 </html>

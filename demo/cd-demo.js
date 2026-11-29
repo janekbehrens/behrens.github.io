@@ -1164,7 +1164,7 @@
     gl: ['Create a personal, group or project access token with the scopes read_api and read_repository.', 'glpat-…'],
     ghe: ['On your server: Settings → Developer settings → Personal access tokens. A fine-grained token with read access to "Contents", or a classic token with the "repo" scope. The same for ghe.com.', 'github_pat_… or ghp_…'],
     glsm: ['On your server: User settings → Access tokens (or a group or project access token) with the scopes read_api and read_repository.', 'glpat-…'],
-    bb: ['Create a repository access token: in Bitbucket open the repository → Repository settings → Access tokens, with the permission "Repositories: Read". With Bitbucket Premium, one project or workspace access token covers several repositories. Personal API tokens and app passwords are not accepted.', 'ATCTT…'],
+    bb: ['Create a repository access token: in Bitbucket open the repository → Repository settings → Security → Access tokens, with the permission "Repositories: Read". With Bitbucket Premium, one project or workspace access token covers several repositories. Personal API tokens and app passwords are not accepted.', 'ATCTT…'],
     az: ['Create a personal access token with the scope "Code (Read)" and enter your organization address below.', 'Your personal access token']
   };
 
