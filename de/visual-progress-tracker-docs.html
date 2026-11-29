@@ -105,7 +105,7 @@
           "name": "Recalculate meldet „no field values were written“ (Keine Feldwerte geschrieben).",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Kein geprüfter Vorgang wurde aktualisiert. Meist fehlen die Status- und Subtask-Felder auf den Vorgangsmasken dieser Projekte. Ergänze sie unter Jira settings → Work items → Screens und starte Recalculate All Fields erneut. Dieser Durchlauf verbraucht die wöchentliche Neuberechnung nicht. Die Meldung nennt auch nicht aktualisierbare Vorgänge und nicht lesbare Projekte."
+            "text": "Kein geprüfter Vorgang wurde aktualisiert. Meist fehlen die Status- und Subtask-Felder auf den Vorgangsmasken dieser Projekte. Ergänze sie unter Jira settings → Work items → Screens und starte Recalculate All Fields erneut. Dieser Durchlauf verbraucht die wöchentliche Neuberechnung nicht. Die Meldung nennt auch nicht aktualisierbare Vorgänge und nicht lesbare Projekte. Unter der Meldung listet die Seite die Projekte, deren Vorgangsmasken die Felder nicht enthalten, jeweils mit einem Link zu den Masken (Open screens; in einem team-managed Projekt Open work types)."
           }
         },
         {
@@ -350,6 +350,7 @@
           <summary>Ablauf der Neuberechnung</summary>
           <ul>
             <li>Sie läuft in kleinen Paketen und funktioniert auch bei großen Projekten. Das Ergebnis nennt aktualisierte, übersprungene (Feld fehlt auf der Maske) oder fehlgeschlagene Vorgänge sowie nicht lesbare Projekte.</li>
+            <li>Wurden Vorgänge übersprungen, weil die Fortschrittsfelder nicht auf ihren Vorgangsmasken liegen, listet die Seite die Projekte auf, zu denen sie gehören, die meisten übersprungenen zuerst (höchstens 20, danach „…and N more projects.“). Jedes Projekt hat einen Link: <strong>Open screens (Vorgangsmasken öffnen)</strong> für ein company-managed Projekt, <strong>Open work types (Arbeitstypen öffnen)</strong> für ein team-managed Projekt, in dem die Felder je Arbeitstyp festgelegt werden. Ergänze die Felder dort und starte die Neuberechnung dann erneut.</li>
             <li>Sie ist <strong>einmal alle 7 Tage</strong> möglich. Während der Sperre zeigt die Seite das nächste Datum. Ein manueller Durchlauf ohne geschriebene Werte zählt nicht.</li>
             <li>Öffnest du die Seite, während die meisten aktuellen Vorgänge noch keinen Wert haben, startet die App automatisch eine Neuberechnung. Dieser Durchlauf zählt als wöchentlicher Durchlauf.</li>
           </ul>
@@ -389,6 +390,7 @@
           <summary>Grenzen, Fehler und Aktualisierung</summary>
           <ul>
             <li>Halte den Filter unter 500 Zeichen. Eine <code>ORDER BY</code> -Sortieranweisung wird ignoriert; sortiere stattdessen über die Spaltenüberschriften.</li>
+            <li>Verlässt du in den Gadget-Einstellungen das Filterfeld, fragt die App Jira, ob es den Filter akzeptiert (einmal je geänderten Wert, nie während du tippst). Lehnt Jira ihn ab, erscheint unter dem Feld ein Hinweis <em>Jira rejects this filter: … (Jira lehnt diesen Filter ab: …)</em> mit der Meldung von Jira. Du kannst trotzdem speichern: <strong>Save Configuration (Konfiguration speichern)</strong> funktioniert wie immer, und das Gadget zeigt dann die Meldung statt des Fortschritts. Nur Fehler in der JQL-Syntax werden erkannt: Ein falsch geschriebener Feldname (<code>statuss = Done</code>) oder ein Wert, den es nicht gibt (<code>status = Donee</code>) werden nicht erkannt und führen zu keinen Vorgängen.</li>
             <li>Lehnt Jira den Filter ab, zeigt das Gadget Jiras Fehlermeldung, damit du ihn in den Einstellungen korrigieren kannst.</li>
             <li>Das Gadget lädt bis zu <strong>500 Vorgänge</strong>. Passen mehr, meldet ein Hinweis oben die Beschränkung auf die ersten 500. Grenze den Filter ein (Sprint, Epic, Label), um weitere zu sehen.</li>
             <li>Ergebnisse werden in einem <dfn class="term" data-tip="Eine gespeicherte Kopie eines Ergebnisses, die kurzzeitig erneut genutzt wird, damit das Gadget schneller lädt.">Zwischenspeicher</dfn> für bis zu <strong>5 Minuten</strong> pro Betrachter gehalten. Das Gadget zeigt das Datenalter (zum Beispiel „5 min ago“); <strong>Refresh (Aktualisieren)</strong> lädt sofort die aktuellen Daten.</li>
@@ -480,6 +482,9 @@
         <p><strong>Breakdown</strong> gruppiert die Vorgänge nach Bearbeiter, Komponente, Label, Release, Priorität, Vorgangstyp oder Status, für alle Epics oder ein einzelnes. <strong>Trend</strong> zeigt Umfang und erledigte Arbeit der letzten 12 Wochen für das Projekt oder ein Epic, rekonstruiert aus Jiras Änderungsprotokoll, und listet die Epics, die sich in den letzten 7 Tagen bewegt haben, stehen oder gewachsen sind, sowie die festgefahrenen wichtigen Vorgänge.</p>
         <img src="/imgVisualProgressTracker/docs-progress-tab-trend.webp" alt="Reiter Trend: Umfang und erledigte Arbeit der letzten 12 Wochen, die Fortschrittslinie und Listen der Epics, die sich bewegt haben, seit 14 Tagen keine Statusänderung hatten oder in den letzten 7 Tagen gewachsen sind." width="1840" height="588" loading="lazy">
 
+        <h3 id="progress-without-epics">Projekte ohne Epics</h3>
+        <p>Ein Projekt ohne Epics zeigt den Hinweis „No epics in this project“. Hat das Projekt Vorgänge, die in keinem Epic liegen, steht unter dem Hinweis die Schaltfläche <strong>Show progress without epics (Fortschritt ohne Epics anzeigen)</strong> bereit. Erst ein Klick liest sie: eine Suche in deinem Namen, die Vorgänge ohne übergeordneten Vorgang, neueste zuerst, höchstens 1.000; nichts wird gespeichert. Der Reiter zeigt dann ihren Statusfortschritt (zum Beispiel „50% · 1 of 3 issues done“, mit Balken) und eine Tabelle, gruppiert nach Release, zugewiesener Person, Komponente, Vorgangstyp oder Status (nach Release, wenn die Vorgänge Releases haben, sonst nach zugewiesener Person). Schlägt das Laden fehl, sagt der Reiter das und zeigt die Schaltfläche <strong>Try again (Erneut versuchen)</strong>. Ohne den Klick liest der Reiter genau dasselbe wie bisher.</p>
+
         <h3 id="progress-hide">Reiter zeigen oder ausblenden</h3>
         <p>Der Reiter erscheint in jedem Projekt. Ein Jira-Administrator kann ihn in allen Projekten ausblenden unter <strong>Apps → Visual Progress Tracker → Color Settings → Progress tab in projects</strong>. Der Reiter ändert kein Feld, kein Gadget und keine Einstellung. Nutzer der Dashboard-Gadgets und -Widgets sehen einen einzeiligen „New“-Hinweis auf den Reiter, bis sie ihn öffnen oder den Hinweis schließen.</p>
 
@@ -556,7 +561,7 @@
 
         <details class="more">
           <summary>Recalculate meldet „no field values were written“ (Keine Feldwerte geschrieben).</summary>
-          <p>Kein geprüfter Vorgang wurde aktualisiert. Meist fehlen die Status- und Subtask-Felder auf den Vorgangsmasken dieser Projekte. Ergänze sie unter <strong>Jira settings → Work items → Screens</strong> und starte <strong>Recalculate All Fields (Alle Felder neu berechnen)</strong> erneut. Dieser Durchlauf verbraucht die wöchentliche Neuberechnung nicht. Die Meldung nennt auch nicht aktualisierbare Vorgänge und nicht lesbare Projekte.</p>
+          <p>Kein geprüfter Vorgang wurde aktualisiert. Meist fehlen die Status- und Subtask-Felder auf den Vorgangsmasken dieser Projekte. Ergänze sie unter <strong>Jira settings → Work items → Screens</strong> und starte <strong>Recalculate All Fields (Alle Felder neu berechnen)</strong> erneut. Dieser Durchlauf verbraucht die wöchentliche Neuberechnung nicht. Die Meldung nennt auch nicht aktualisierbare Vorgänge und nicht lesbare Projekte. Unter der Meldung listet die Seite die Projekte, deren Vorgangsmasken die Felder nicht enthalten, jeweils mit einem Link zu den Masken (<strong>Open screens (Vorgangsmasken öffnen)</strong>; in einem team-managed Projekt <strong>Open work types (Arbeitstypen öffnen)</strong>).</p>
         </details>
 
         <details class="more">

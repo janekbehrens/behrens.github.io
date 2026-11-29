@@ -43,7 +43,7 @@
           { "@type": "Question", "name": "A tile shows “— not enough history for a comparison”.", "acceptedAnswer": { "@type": "Answer", "text": "The arrow compares with the previous period of the same length, and the analysed history doesn’t reach back to the start of that period. This is typical for Last 12 months, because the first analysis reads 12 months. The value itself is correct; pick a shorter period to see a comparison." } },
           { "@type": "Question", "name": "Deployment frequency is zero.", "acceptedAnswer": { "@type": "Answer", "text": "In Releases mode the app counts versions marked as released with a release date. If your team doesn’t maintain releases, switch the deployment definition to Issues reaching a status in the wizard." } },
           { "@type": "Question", "name": "“Analyzing your project history…” takes a while.", "acceptedAnswer": { "@type": "Answer", "text": "The first run reads up to 12 months of completed issues (at most the most recent 10,000), usually in about a minute and longer for very large projects. It happens once." } },
-          { "@type": "Question", "name": "The numbers look out of date.", "acceptedAnswer": { "@type": "Answer", "text": "Data is refreshed nightly for projects opened in the last 45 days. Click ↻ for an update now; it is limited to one refresh per project every 10 minutes." } },
+          { "@type": "Question", "name": "The numbers look out of date.", "acceptedAnswer": { "@type": "Answer", "text": "Data is refreshed nightly for projects opened in the last 45 days. Click ↻ for an update now; it is limited to one refresh per project every 10 minutes. When you open a project whose numbers are older than about a day and a half (for example after a pause of more than 45 days), it refreshes itself: the Overview keeps showing the stored numbers with “Updating · 21 d old” in the header instead of “Data updated … ago”, and shows the new ones in place after about a minute, on the tab and period you are on. The Metric Card shows its number with “updating” and loads once more after 90 seconds. If the refresh fails, the view keeps the old numbers and the nightly refresh tries again." } },
           { "@type": "Question", "name": "Lead time shows “—” or leaves out many issues.", "acceptedAnswer": { "@type": "Answer", "text": "Lead time needs a transition into an in-progress status. Issues created straight into Done can’t be measured; they still count for throughput, and the Details popup lists them." } },
           { "@type": "Question", "name": "The change failure rate seems too high or too low.", "acceptedAnswer": { "@type": "Answer", "text": "Check the Details popup for how bugs were matched to releases. Setting the affected version on bugs makes it most accurate; with few releases the rate swings widely." } },
           { "@type": "Question", "name": "Time to restore shows no incidents.", "acceptedAnswer": { "@type": "Answer", "text": "Only incident-type issues resolved in the period count. By default these are types named like bug, incident, outage or defect; Pro lets you pick the types under Advanced." } },
@@ -159,7 +159,7 @@
             <li>All completed work sits on <dfn class="term" data-tip="A small issue below a parent issue, often used for technical steps.">sub-tasks</dfn>. They are excluded unless you tick <em>Include sub-tasks in lead time &amp; throughput</em> (Pro, under Advanced).</li>
             <li>Releases mode, but no Jira version is marked as released <strong>with a release date</strong>.</li>
           </ul>
-          <p>The first analysis reads up to 12 months of history once. After that the gadget loads from precomputed weekly numbers, refreshed nightly and with the ↻ button.</p>
+          <p>The first analysis reads up to 12 months of history once. After that the gadget loads from precomputed weekly numbers, refreshed nightly and with the ↻ button. Numbers older than about a day and a half also refresh when you open the gadget.</p>
         </details>
       </section>
 
@@ -344,7 +344,7 @@
 
         <details class="more">
           <summary>The numbers look out of date.</summary>
-          <p>Data is refreshed nightly for projects opened in the last 45 days. Click ↻ for an update now; it is limited to one refresh per project every 10 minutes.</p>
+          <p>Data is refreshed nightly for projects opened in the last 45 days. Click ↻ for an update now; it is limited to one refresh per project every 10 minutes. When you open a project whose numbers are older than about a day and a half (for example after a pause of more than 45 days), it refreshes itself: the Overview keeps showing the stored numbers with “Updating · 21 d old” in the header instead of “Data updated … ago”, and shows the new ones in place after about a minute, on the tab and period you are on. The Metric Card shows its number with “updating” and loads once more after 90 seconds. If the refresh fails, the view keeps the old numbers and the nightly refresh tries again.</p>
         </details>
 
         <details class="more">

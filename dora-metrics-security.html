@@ -18,7 +18,7 @@
     </div>
 
     <h1>Security Policy</h1>
-    <p class="updated">DevOps Metrics for Jira · Last updated: October 12, 2026</p>
+    <p class="updated">DevOps Metrics for Jira · Last updated: November 29, 2026</p>
 
     <h2>1. Overview</h2>
     <p>
@@ -71,7 +71,7 @@
     <p><strong>Data at rest:</strong></p>
     <ul>
       <li>The App stores <strong>weekly aggregate numbers</strong> per project (deployment counts, completed-issue counts, failure numerators/denominators, incident counts and compact duration statistics) in <strong>Atlassian Forge Storage</strong>, hosted by Atlassian with encryption at rest and data residency in the location of your Jira site.</li>
-      <li>Small operational records: background-job status, refresh watermarks (timestamps), data quality counters, repair markers, the last-used metric definitions, the IDs of recently viewed projects with timestamps, and anonymous daily usage counters.</li>
+      <li>Small operational records: background-job status, refresh watermarks (timestamps), data quality counters, repair markers, a marker per automatic refresh of old numbers (project ID and time of the last run; deleted automatically after 90 days), the last-used metric definitions, the IDs of recently viewed projects with timestamps, and anonymous daily usage counters.</li>
       <li>No credentials, tokens, or secrets are stored — there are none to store.</li>
       <li>Issue content (titles, descriptions, comments) and personal/user data are never stored.</li>
       <li>After an uninstall, Atlassian keeps the App's storage for 28 days and then deletes it; retention is described in the <a href="dora-metrics-privacy-policy.html">Privacy Policy</a>.</li>

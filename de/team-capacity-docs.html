@@ -60,6 +60,14 @@
         },
         {
           "@type": "Question",
+          "name": "„No upcoming sprint on this board yet“ (Noch kein geplanter Sprint auf diesem Board)",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Das Gadget steht auf Next sprint (auto), und das Board hat keinen geplanten Sprint. Lege den nächsten Sprint im Backlog an oder wähle unter Edit einen Sprint. Next sprint (auto) zeigt nie ersatzweise den aktiven Sprint. Das Widget hat die Schaltfläche Try again, die das Board erneut liest, sobald der Sprint existiert."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "„No active or recent sprint found on this board“ (Kein aktiver oder kürzlich abgeschlossener Sprint auf diesem Board gefunden)",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -197,7 +205,7 @@
         <p>Jeder Nutzer kann das Gadget zu einem Dashboard hinzufügen, das er bearbeiten darf. Das Menü <strong>Edit (Bearbeiten)</strong> (Stiftsymbol) enthält diese Einstellungen:</p>
         <ul>
           <li><strong>Board</strong> — ein <dfn class="term" data-tip="Ein Jira-Board, das Arbeit in Sprints plant: feste Zeiträume, meist eine bis vier Wochen.">Scrum-Board</dfn>,  <dfn class="term" data-tip="Projekte, deren Einrichtung Jira-Administratoren für die gesamte Website verwalten (früher „classic“).">vom Unternehmen verwaltet</dfn> oder <dfn class="term" data-tip="Projekte, die das Team selbst ohne Jira-Administrator einrichtet (früher „next-gen“).">vom Team verwaltet</dfn>. Die Liste enthält die Scrum-Boards, die Jira dir anzeigt.</li>
-          <li><strong>Sprint</strong> — belasse die Einstellung bei <em>Active sprint (auto) (Aktiver Sprint, automatisch)</em> oder wähle einen festen Sprint. Die Automatik zeigt den aktiven Sprint; wenn es keinen gibt, einen geplanten Sprint, sonst den zuletzt abgeschlossenen.</li>
+          <li><strong>Sprint</strong> — belasse die Einstellung bei <em>Active sprint (auto) (Aktiver Sprint, automatisch)</em>, nimm <em>Next sprint (auto) (Nächster Sprint, automatisch)</em> oder wähle einen festen Sprint. <em>Active sprint (auto) (Aktiver Sprint, automatisch)</em> zeigt den aktiven Sprint; gibt es keinen, den ersten geplanten Sprint im Backlog, sonst den zuletzt abgeschlossenen. <em>Next sprint (auto) (Nächster Sprint, automatisch)</em> zeigt immer den ersten geplanten Sprint im Backlog, in der Reihenfolge, nach der dein Team plant; die Liste nennt den Sprint, der das gerade ist („currently: …“), und ein kleines Etikett „Next sprint“ markiert die Heatmap. Füge das Gadget zweimal hinzu, einmal mit jeder Wahl, und ein Dashboard zeigt diesen und den nächsten Sprint nebeneinander, ganz ohne Pflegeaufwand.</li>
           <li><strong>Measure workload by (Auslastung messen nach)</strong> — die Schätzung des Boards (Story Points oder Zeit) oder die Anzahl der Vorgänge. Siehe <a href="#measure">So wird die Auslastung gemessen</a>.</li>
           <li><strong>Capacity per person (Kapazität pro Person)</strong> — ein Standardwert für alle in dieser Einheit (Punkte, Stunden oder Vorgänge pro Sprint). Das Formular beginnt bei 20. Pro-Einstellungen: siehe <a href="#capacity">Kapazität</a>.</li>
         </ul>
@@ -312,6 +320,10 @@
         <details class="more">
           <summary>„No estimates on these issues“ (Keine Schätzungen für diese Vorgänge)</summary>
           <p>Das Board schätzt in Punkten oder Zeit, aber die Vorgänge im Sprint haben noch keine Schätzung. Ergänze Schätzungen oder ändere <em>Measure workload by (Auslastung messen nach)</em> auf <strong>Issue count (Vorgangsanzahl)</strong> unter Edit.</p>
+        </details>
+        <details class="more">
+          <summary>„No upcoming sprint on this board yet“ (Noch kein geplanter Sprint auf diesem Board)</summary>
+          <p>Das Gadget steht auf <em>Next sprint (auto) (Nächster Sprint, automatisch)</em> und das Board hat keinen geplanten Sprint. Lege den nächsten Sprint im Backlog an oder wähle unter Edit einen Sprint. <em>Next sprint (auto) (Nächster Sprint, automatisch)</em> zeigt nie ersatzweise den aktiven Sprint. Das Widget hat die Schaltfläche <strong>Try again (Erneut versuchen)</strong> zum erneuten Lesen des Boards, sobald der Sprint existiert. In den Einstellungen sagt die Liste der Personen dasselbe statt „No assigned issues in this sprint yet.“</p>
         </details>
         <details class="more">
           <summary>„No active or recent sprint found on this board“ (Kein aktiver oder kürzlich abgeschlossener Sprint auf diesem Board gefunden)</summary>

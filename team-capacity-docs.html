@@ -37,6 +37,7 @@
         "@type": "FAQPage",
         "mainEntity": [
           { "@type": "Question", "name": "“No estimates on these issues”", "acceptedAnswer": { "@type": "Answer", "text": "The board estimates in points or time, but the sprint's issues have no estimate yet. Add estimates, or switch Measure workload by to Issue count in Edit." } },
+          { "@type": "Question", "name": "“No upcoming sprint on this board yet”", "acceptedAnswer": { "@type": "Answer", "text": "The gadget is set to Next sprint (auto) and the board has no upcoming sprint. Create the next sprint in the backlog, or pick a sprint in Edit. Next sprint (auto) never shows the active sprint instead. The widget has a Try again button that reads the board again once the sprint exists." } },
           { "@type": "Question", "name": "“No active or recent sprint found on this board”", "acceptedAnswer": { "@type": "Answer", "text": "The board has no sprints at all. Create one, or pick a different board in Edit. With sprints but none active, the gadget shows the next upcoming or the latest closed sprint." } },
           { "@type": "Question", "name": "“Team Capacity cannot show this board”", "acceptedAnswer": { "@type": "Answer", "text": "Jira does not list it among the boards you may view: its filter is not shared with you, you cannot browse its project, or the board was deleted. Ask the board's owner or a Jira admin for access, or pick another board." } },
           { "@type": "Question", "name": "My board is not in the list", "acceptedAnswer": { "@type": "Answer", "text": "The list shows the Scrum boards and team-managed boards Jira lets you see. A team-managed board without sprints says “Team Capacity needs a board with sprints”: switch on Sprints under Project settings > Features, or pick a Scrum board. Classic Kanban boards are not listed, because they have no sprints." } },
@@ -134,7 +135,7 @@
         <p>Any user can add the gadget to a dashboard they can edit. The <strong>Edit</strong> (pencil) menu has these settings:</p>
         <ul>
           <li><strong>Board</strong> — a <dfn class="term" data-tip="A Jira board that plans work in sprints: fixed time boxes, usually one to four weeks.">Scrum board</dfn>, <dfn class="term" data-tip="Projects whose setup Jira admins manage for the whole site (formerly called classic).">company-managed</dfn> or <dfn class="term" data-tip="Projects the team sets up itself, without a Jira admin (formerly called next-gen).">team-managed</dfn>. The list shows the Scrum boards Jira lets you see.</li>
-          <li><strong>Sprint</strong> — keep <em>Active sprint (auto)</em> or pin one. Auto shows the active sprint; with none, an upcoming sprint, otherwise the most recent closed one.</li>
+          <li><strong>Sprint</strong> — keep <em>Active sprint (auto)</em>, choose <em>Next sprint (auto)</em> or pin one. <em>Active sprint (auto)</em> shows the active sprint; with none, the first upcoming sprint in the backlog, otherwise the most recent closed one. <em>Next sprint (auto)</em> always shows the first upcoming sprint in the backlog, the order your team plans by; the list says which sprint that is right now (“currently: …”), and a small “Next sprint” tag marks the heatmap. Add the gadget twice, once with each choice, and one dashboard shows this sprint and the next side by side without any upkeep.</li>
           <li><strong>Measure workload by</strong> — the board's estimate (story points or time) or issue count. See <a href="#measure">How workload is measured</a>.</li>
           <li><strong>Capacity per person</strong> — one default for everyone, in that unit (points, hours or issues per sprint). The form starts at 20. Pro settings: see <a href="#capacity">Capacity</a>.</li>
         </ul>
@@ -251,6 +252,10 @@
         <details class="more">
           <summary>“No estimates on these issues”</summary>
           <p>The board estimates in points or time, but the sprint's issues have no estimate yet. Add estimates, or switch <em>Measure workload by</em> to <strong>Issue count</strong> in Edit.</p>
+        </details>
+        <details class="more">
+          <summary>“No upcoming sprint on this board yet”</summary>
+          <p>The gadget is set to <em>Next sprint (auto)</em> and the board has no upcoming sprint. Create the next sprint in the backlog, or pick a sprint in Edit. <em>Next sprint (auto)</em> never shows the active sprint instead. The widget has a <strong>Try again</strong> button that reads the board again once the sprint exists. In the settings, the list of people says the same instead of “No assigned issues in this sprint yet.”</p>
         </details>
         <details class="more">
           <summary>“No active or recent sprint found on this board”</summary>
